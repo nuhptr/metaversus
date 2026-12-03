@@ -5,7 +5,7 @@ Guidance for AI coding agents and contributors working in this repository.
 ## Project Overview
 
 - **Project**: `metaversus` (Metaversus Landing Page)
-- **Stack**: Astro 7, TypeScript (strict), Tailwind CSS v4 (`@tailwindcss/vite`), Prettier
+- **Stack**: Astro 7, TypeScript (strict), Tailwind CSS v4 (`@tailwindcss/vite`), Nanostores, Prettier
 - **Node.js**: `>=24.0.0`
 
 ## Architecture (MVVM + SOLID)

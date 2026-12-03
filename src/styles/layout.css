@@ -1,81 +1,30 @@
 /**
- * Reusable layout and typography utilities defined via Tailwind v4 @utility.
+ * Reusable layout and typography utilities defined via Tailwind CSS v4 @utility.
  */
 @utility inner-width {
-    width: 100%;
-    @media (width >= 96rem) {
-        max-width: 1280px;
-    }
+    @apply w-full 2xl:max-w-7xl;
 }
 
 @utility paddings {
-    padding: 3rem 1.5rem;
-    @media (width >= 375px) {
-        padding: 2rem;
-    }
-    @media (width >= 40rem) {
-        padding: 4rem;
-    }
+    @apply px-6 py-12 xs:p-8 sm:p-16;
 }
 
 @utility y-paddings {
-    padding-block: 3rem;
-    @media (width >= 375px) {
-        padding-block: 2rem;
-    }
-    @media (width >= 40rem) {
-        padding-block: 4rem;
-    }
+    @apply py-12 xs:py-8 sm:py-16;
 }
 
 @utility x-paddings {
-    padding-inline: 1.5rem;
-    @media (width >= 40rem) {
-        padding-inline: 4rem;
-    }
+    @apply px-6 sm:px-16;
 }
 
 @utility flex-center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    @apply flex items-center justify-center;
 }
 
 @utility hero-heading {
-    font-weight: 700;
-    font-size: 44px;
-    line-height: 64.4px;
-    text-transform: uppercase;
-    color: #ffffff;
-    @media (width >= 40rem) {
-        font-size: 60px;
-        line-height: 74.4px;
-    }
-    @media (width >= 48rem) {
-        font-size: 100px;
-        line-height: 114.4px;
-    }
-    @media (width >= 64rem) {
-        font-size: 144px;
-        line-height: 158.4px;
-    }
+    @apply text-[44px] leading-[64.4px] font-bold text-white uppercase sm:text-[60px] sm:leading-[74.4px] md:text-[100px] md:leading-[114.4px] lg:text-[144px] lg:leading-[158.4px];
 }
 
 @utility hero-d-text {
-    width: 60px;
-    height: 38px;
-    border: 9px solid #ffffff;
-    border-top-right-radius: 50px;
-    border-bottom-right-radius: 50px;
-    margin-inline: 6px;
-    @media (width >= 40rem) {
-        width: 80px;
-        height: 48px;
-        margin-inline: 0.5rem;
-    }
-    @media (width >= 48rem) {
-        width: 212px;
-        height: 108px;
-        border-width: 18px;
-    }
+    @apply mx-1.5 h-9.5 w-15 rounded-r-[50px] border-[9px] border-white sm:mx-2 sm:h-12 sm:w-20 md:h-27 md:w-53 md:border-18;
 }

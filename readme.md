@@ -7,6 +7,7 @@ A modern metaverse landing page built with **Astro**, **TypeScript**, and **Tail
 ## Tech Stack
 
 - **Framework**: [Astro 7](https://astro.build/)
+- **State Management**: [Nanostores](https://github.com/nanostores/nanostores)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`, modularized under `src/styles/`)
 - **Language**: TypeScript (`strict` mode)
 - **Formatting**: Prettier (`prettier-plugin-astro`, `prettier-plugin-tailwindcss`)

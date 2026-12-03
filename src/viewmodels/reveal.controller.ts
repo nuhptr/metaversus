@@ -1,7 +1,11 @@
 /**
- * Scroll-reveal controller using IntersectionObserver.
+ * Scroll-reveal controller using Nanostores and IntersectionObserver.
  * Keeps content visible by default and only enables reveal motion after JS initializes.
  */
+import { atom, type WritableAtom } from "nanostores";
+
+/** Nanostores atom tracking whether progressive scroll-reveal motion is active. */
+export const $revealReady: WritableAtom<boolean> = atom<boolean>(false);
 
 /**
  * Observes `[data-reveal]` elements and marks them revealed when entering the viewport.
@@ -18,10 +22,19 @@ export function initScrollReveals(root: ParentNode = document): () => void {
     ).matches;
 
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        $revealReady.set(false);
         return () => {};
     }
 
-    document.documentElement.dataset.revealReady = "true";
+    const unsubscribe = $revealReady.subscribe((isReady) => {
+        if (isReady) {
+            document.documentElement.dataset.revealReady = "true";
+        } else {
+            delete document.documentElement.dataset.revealReady;
+        }
+    });
+
+    $revealReady.set(true);
 
     const observer = new IntersectionObserver(
         (entries) => {
@@ -37,5 +50,8 @@ export function initScrollReveals(root: ParentNode = document): () => void {
 
     targets.forEach((element) => observer.observe(element));
 
-    return () => observer.disconnect();
+    return () => {
+        unsubscribe();
+        observer.disconnect();
+    };
 }

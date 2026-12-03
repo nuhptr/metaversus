@@ -30,7 +30,7 @@ const { feedback } = Astro.props;
                 </p>
             </div>
 
-            <blockquote class="relative z-10 mt-6 text-lg leading-[39px] font-normal text-white sm:text-2xl sm:leading-[45px]">
+            <blockquote class="relative z-10 mt-6 text-lg leading-9.75 font-normal text-white sm:text-2xl sm:leading-11.25">
                 {feedback.quote}
             </blockquote>
         </div>
@@ -50,7 +50,7 @@ const { feedback } = Astro.props;
             <div
                 data-reveal="zoom"
                 style="--reveal-delay: 240ms"
-                class="absolute top-[3%] -left-[10%] hidden lg:block"
+                class="absolute top-[3%] left-[-10%] hidden lg:block"
             >
                 <img
                     src={feedback.stampUrl}
@@ -58,7 +58,7 @@ const { feedback } = Astro.props;
                     width="155"
                     height="155"
                     loading="lazy"
-                    class="size-[155px] object-contain"
+                    class="size-38.75 object-contain"
                 />
             </div>
         </div>

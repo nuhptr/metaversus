@@ -1,29 +1,16 @@
 /**
- * Base document rules and scrollbar helpers.
+ * Base document rules and scrollbar helpers using Tailwind CSS v4.
  */
 @layer base {
     html {
-        font-family: var(--font-sans);
-        background-color: var(--color-primary-black);
-        color: #ffffff;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        html {
-            scroll-behavior: smooth;
-        }
+        @apply bg-primary-black font-sans text-white motion-safe:scroll-smooth;
     }
 
     * {
-        box-sizing: border-box;
+        @apply box-border;
     }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-
-.no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+@utility no-scrollbar {
+    @apply scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden;
 }
