@@ -1,0 +1,52 @@
+---
+/**
+ * Editorial insight article card with thumbnail, summary, and arrow badge.
+ */
+import type { InsightItem } from "@models/index";
+
+/** Props accepted by {@link InsightCard}. */
+export interface Props {
+  item: InsightItem;
+  index: number;
+}
+
+const { item, index } = Astro.props;
+const delay = `${index * 120}ms`;
+---
+
+<article
+  data-reveal="up"
+  style={`--reveal-delay: ${delay}`}
+  class="flex flex-col gap-4 md:flex-row"
+>
+  <img
+    src={item.imgUrl}
+    alt={item.title}
+    loading="lazy"
+    class="h-[250px] w-full rounded-[32px] object-cover md:w-[270px]"
+  />
+  <div class="flex w-full items-center justify-between">
+    <div class="flex max-w-[650px] flex-1 flex-col md:ml-[62px]">
+      <h3 class="text-[26px] font-normal text-white lg:text-[42px]">
+        {item.title}
+      </h3>
+      <p class="text-secondary-white mt-[16px] text-[14px] font-normal lg:text-[20px]">
+        {item.subtitle}
+      </p>
+    </div>
+
+    <div
+      aria-hidden="true"
+      class="hidden h-[100px] w-[100px] shrink-0 items-center justify-center rounded-full border border-white bg-transparent lg:flex"
+    >
+      <img
+        src="/arrow.svg"
+        alt=""
+        width="40"
+        height="40"
+        loading="lazy"
+        class="h-[40%] w-[40%] object-contain"
+      />
+    </div>
+  </div>
+</article>

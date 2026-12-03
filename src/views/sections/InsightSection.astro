@@ -1,0 +1,29 @@
+---
+/**
+ * Insights section presenting curated Metaversus articles.
+ */
+import type { InsightItem } from "@models/index";
+import InsightCard from "@views/components/InsightCard.astro";
+import TitleText from "@views/components/ui/TitleText.astro";
+import TypingText from "@views/components/ui/TypingText.astro";
+
+/** Props accepted by {@link InsightSection}. */
+export interface Props {
+  insights: readonly InsightItem[];
+}
+
+const { insights } = Astro.props;
+---
+
+<section class="paddings relative z-10">
+  <div class="inner-width mx-auto flex flex-col">
+    <TypingText title="| Insight" textStyles="text-center" />
+    <TitleText textStyles="text-center">Insight about metaverse</TitleText>
+
+    <div class="mt-[50px] flex flex-col gap-[30px]">
+      {insights.map((item, index) => (
+        <InsightCard item={item} index={index + 1} />
+      ))}
+    </div>
+  </div>
+</section>

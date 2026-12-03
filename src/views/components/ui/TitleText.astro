@@ -1,0 +1,24 @@
+---
+/**
+ * Display heading primitive for landing page sections.
+ * Supports rich slotted content (e.g., responsive line breaks) via `<slot />`.
+ */
+
+/** Props accepted by {@link TitleText}. */
+export interface Props {
+  textStyles?: string;
+}
+
+const { textStyles = "" } = Astro.props;
+---
+
+<h2
+  data-reveal="up"
+  style="--reveal-delay: 80ms"
+  class:list={[
+    "mt-[8px] text-[40px] font-bold text-white md:text-[64px]",
+    textStyles,
+  ]}
+>
+  <slot />
+</h2>

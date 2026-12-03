@@ -1,0 +1,20 @@
+---
+/**
+ * Section eyebrow text primitive with subtle reveal motion.
+ */
+
+/** Props accepted by {@link TypingText}. */
+export interface Props {
+  title: string;
+  textStyles?: string;
+}
+
+const { title, textStyles = "" } = Astro.props;
+---
+
+<p
+  data-reveal="up"
+  class:list={["text-secondary-white text-[14px] font-normal", textStyles]}
+>
+  {title}
+</p>

@@ -1,0 +1,57 @@
+---
+/**
+ * Hero section showcasing the "Metaverse Madness" display typography,
+ * LCP cover banner (`fetchpriority="high"`), and Explore anchor stamp.
+ */
+---
+
+<section class="y-paddings pl-6 sm:pl-16">
+  <div class="inner-width mx-auto flex flex-col">
+    <div class="relative z-10 flex flex-col items-center justify-center">
+      <h1 data-reveal="up" style="--reveal-delay: 120ms" class="hero-heading">
+        Metaverse
+      </h1>
+      <div
+        data-reveal="up"
+        style="--reveal-delay: 220ms"
+        class="flex flex-row items-center justify-center"
+      >
+        <span class="hero-heading">Ma</span>
+        <span aria-hidden="true" class="hero-d-text"></span>
+        <span class="hero-heading">Ness</span>
+      </div>
+    </div>
+
+    <div
+      data-reveal="left"
+      style="--reveal-delay: 160ms"
+      class="relative -mt-[12px] w-full md:-mt-[20px]"
+    >
+      <div
+        aria-hidden="true"
+        class="hero-gradient absolute -top-[30px] z-0 h-[300px] w-full rounded-tl-[140px]"
+      ></div>
+
+      <img
+        src="/cover.png"
+        alt="Metaversus cosmic virtual world cover"
+        fetchpriority="high"
+        class="relative z-10 h-[350px] w-full rounded-tl-[140px] object-cover sm:h-[500px]"
+      />
+
+      <a
+        href="#explore"
+        aria-label="Scroll to explore worlds"
+        class="relative z-10 -mt-[50px] flex w-full justify-end pr-[40px] sm:-mt-[70px]"
+      >
+        <img
+          src="/stamp.png"
+          alt="Explore stamp"
+          width="155"
+          height="155"
+          class="h-[100px] w-[100px] object-contain sm:h-[155px] sm:w-[155px]"
+        />
+      </a>
+    </div>
+  </div>
+</section>

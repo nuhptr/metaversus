@@ -1,0 +1,10 @@
+/**
+ * Main stylesheet entry point for Metaversus.
+ * Imports Tailwind CSS v4 and modular stylesheets organized by responsibility.
+ */
+@import "tailwindcss";
+@import "./tokens/theme.css";
+@import "./base/reset.css";
+@import "./utilities/layout.css";
+@import "./effects/gradients.css";
+@import "./effects/motion.css";

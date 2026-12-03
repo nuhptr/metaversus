@@ -1,0 +1,57 @@
+---
+/**
+ * Thin MVVM composition root binding {@link LandingViewModel} to section Views.
+ * Zero domain data or business logic is hardcoded here.
+ */
+import { metaversusData } from "@models/index";
+import { createLandingViewModel } from "@viewmodels/index";
+import Footer from "@views/components/Footer.astro";
+import Navbar from "@views/components/Navbar.astro";
+import GlowOrb from "@views/components/ui/GlowOrb.astro";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+import AboutSection from "@views/sections/AboutSection.astro";
+import ExploreSection from "@views/sections/ExploreSection.astro";
+import FeedbackSection from "@views/sections/FeedbackSection.astro";
+import GetStartedSection from "@views/sections/GetStartedSection.astro";
+import HeroSection from "@views/sections/HeroSection.astro";
+import InsightSection from "@views/sections/InsightSection.astro";
+import WhatsNewSection from "@views/sections/WhatsNewSection.astro";
+import WorldsSection from "@views/sections/WorldsSection.astro";
+
+const vm = createLandingViewModel(metaversusData);
+---
+
+<BaseLayout title={vm.site.title} description={vm.site.description}>
+  <div class="bg-primary-black overflow-hidden">
+    <Navbar brand={vm.site.brand} />
+
+    <main>
+      <HeroSection />
+
+      <div class="relative">
+        <AboutSection segments={vm.aboutSegments} />
+        <GlowOrb variant="gradient-03" class="z-0" />
+        <ExploreSection
+          worlds={vm.exploreWorlds}
+          defaultActiveId={vm.defaultWorldId}
+        />
+      </div>
+
+      <div class="relative">
+        <GetStartedSection steps={vm.startingSteps} />
+        <GlowOrb variant="gradient-04" class="z-0" />
+        <WhatsNewSection features={vm.newFeatures} />
+      </div>
+
+      <WorldsSection markers={vm.worldMarkers} />
+
+      <div class="relative">
+        <InsightSection insights={vm.insights} />
+        <GlowOrb variant="gradient-05" class="z-0" />
+        <FeedbackSection feedback={vm.feedback} />
+      </div>
+    </main>
+
+    <Footer footer={vm.footer} socials={vm.socials} />
+  </div>
+</BaseLayout>

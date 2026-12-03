@@ -1,0 +1,43 @@
+---
+/**
+ * What's New section highlighting recent Metaversus platform updates.
+ */
+import type { FeatureItem } from "@models/index";
+import NewFeature from "@views/components/NewFeature.astro";
+import TitleText from "@views/components/ui/TitleText.astro";
+import TypingText from "@views/components/ui/TypingText.astro";
+
+/** Props accepted by {@link WhatsNewSection}. */
+export interface Props {
+  features: readonly FeatureItem[];
+}
+
+const { features } = Astro.props;
+---
+
+<section class="paddings relative z-10">
+  <div class="inner-width mx-auto flex flex-col gap-8 lg:flex-row">
+    <div
+      data-reveal="right"
+      style="--reveal-delay: 140ms"
+      class="flex flex-[0.75] flex-col justify-center"
+    >
+      <TypingText title="| What's New?" />
+      <TitleText>What's new about Metaversus?</TitleText>
+      <div class="mt-[48px] flex flex-wrap justify-between gap-[24px]">
+        {features.map((feature) => (
+          <NewFeature feature={feature} />
+        ))}
+      </div>
+    </div>
+
+    <div data-reveal="planet-right" class="flex-center flex-1">
+      <img
+        src="/whats-new.png"
+        alt="Metaversus new features planet illustration"
+        loading="lazy"
+        class="h-[90%] w-[90%] object-contain"
+      />
+    </div>
+  </div>
+</section>
