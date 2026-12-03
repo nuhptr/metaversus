@@ -17,11 +17,7 @@ export function initScrollReveals(root: ParentNode = document): () => void {
     );
     if (targets.length === 0) return () => {};
 
-    const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window)) {
         $revealReady.set(false);
         return () => {};
     }
@@ -40,7 +36,9 @@ export function initScrollReveals(root: ParentNode = document): () => void {
         (entries) => {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
+
                 const element = entry.target as HTMLElement;
+
                 element.dataset.revealed = "true";
                 observer.unobserve(element);
             });

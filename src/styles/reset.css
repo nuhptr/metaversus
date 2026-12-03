@@ -3,7 +3,7 @@
  */
 @layer base {
     html {
-        @apply bg-primary-black font-sans text-white motion-safe:scroll-smooth;
+        @apply scroll-smooth bg-primary-black font-sans text-white;
     }
 
     * {

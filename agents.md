@@ -19,7 +19,7 @@ Follow the 5-directory MVVM layout under `src/`:
    - `theme.css` (`@theme` design tokens)
    - `reset.css` (base rules & scrollbar helpers)
    - `layout.css` (`@utility` helpers)
-   - `gradients.css` & `motion.css` (ambient gradients & reduced-motion-safe reveals)
+   - `gradients.css` & `motion.css` (ambient gradients & compositor-friendly scroll reveals)
    - `global.css` (single entry point)
 5. `src/pages/` — Thin composition roots wiring ViewModels to Views.
 
@@ -36,7 +36,7 @@ Configured in `tsconfig.json` (without deprecated `baseUrl`):
 
 - **File Length Limit**: Keep every source file strictly under **120 lines**. Split cohesive modules before approaching the limit.
 - **Documentation**: Document modules, interfaces, classes, factories, components, and helpers with JSDoc (`/** ... */`).
-- **Motion & Performance**: Opt in to scroll reveals via `@media (prefers-reduced-motion: no-preference)`, animate compositor properties (`opacity`, `transform`), set `fetchpriority="high"` on the Hero LCP image, and use `loading="lazy"` on below-the-fold images.
+- **Motion & Performance**: Always enable scroll-reveal animations (reduced-motion gating disabled for this project), animate compositor properties (`opacity`, `transform`), set `fetchpriority="high"` on the Hero LCP image, and use `loading="lazy"` on below-the-fold images.
 - **Package Manager**: Always use `bun` (`bun install`, `bun run`, `bunx`).
 - **Formatting**: Run `bun run format` and `bun run check` before committing.
 

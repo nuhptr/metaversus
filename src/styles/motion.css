@@ -1,41 +1,41 @@
 /**
  * Compositor-friendly scroll-reveal motion rules using Tailwind CSS v4.
- * Content remains visible without JS or under reduced motion.
+ * Animations run whenever JS is enabled (no reduced-motion gating).
  */
 @layer components {
     html[data-reveal-ready="true"] [data-reveal] {
-        @apply motion-safe:opacity-0 motion-safe:transition-[opacity,transform] motion-safe:delay-(--reveal-delay,0ms) motion-safe:duration-800 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)];
+        @apply opacity-0 transition-[opacity,transform] delay-(--reveal-delay,0ms) duration-800 ease-[cubic-bezier(0.22,1,0.36,1)];
     }
 
     html[data-reveal-ready="true"] [data-reveal="up"] {
-        @apply motion-safe:translate-y-10;
+        @apply translate-y-10;
     }
 
     html[data-reveal-ready="true"] [data-reveal="down"] {
-        @apply motion-safe:-translate-y-9;
+        @apply -translate-y-9;
     }
 
     html[data-reveal-ready="true"] [data-reveal="left"] {
-        @apply motion-safe:translate-x-12;
+        @apply translate-x-12;
     }
 
     html[data-reveal-ready="true"] [data-reveal="right"] {
-        @apply motion-safe:-translate-x-12;
+        @apply -translate-x-12;
     }
 
     html[data-reveal-ready="true"] [data-reveal="planet-left"] {
-        @apply motion-safe:translate-x-[-35%] motion-safe:rotate-90;
+        @apply translate-x-[-35%] rotate-90;
     }
 
     html[data-reveal-ready="true"] [data-reveal="planet-right"] {
-        @apply motion-safe:translate-x-[35%] motion-safe:-rotate-90;
+        @apply translate-x-[35%] -rotate-90;
     }
 
     html[data-reveal-ready="true"] [data-reveal="zoom"] {
-        @apply motion-safe:scale-75;
+        @apply scale-75;
     }
 
     html[data-reveal-ready="true"] [data-reveal][data-revealed="true"] {
-        @apply motion-safe:translate-x-0 motion-safe:translate-y-0 motion-safe:scale-100 motion-safe:rotate-0 motion-safe:opacity-100;
+        @apply translate-x-0 translate-y-0 scale-100 rotate-0 opacity-100;
     }
 }

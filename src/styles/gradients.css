@@ -2,11 +2,11 @@
  * Ambient glow gradients and glassmorphism surface treatments using Tailwind CSS v4.
  */
 @utility gradient-01 {
-    @apply bg-[linear-gradient(270deg,hsl(295deg_76%_51%)_0%,hsl(284deg_70%_73%)_26%,hsl(257deg_70%_86%)_39%,hsl(202deg_92%_90%)_50%,hsl(215deg_77%_81%)_61%,hsl(221deg_73%_70%)_74%,hsl(220deg_76%_51%)_100%)] blur-[125px];
+    @apply bg-linear-[270deg,hsl(295deg_76%_51%)_0%,hsl(284deg_70%_73%)_26%,hsl(257deg_70%_86%)_39%,hsl(202deg_92%_90%)_50%,hsl(215deg_77%_81%)_61%,hsl(221deg_73%_70%)_74%,hsl(220deg_76%_51%)_100%] blur-[125px];
 }
 
 @utility hero-gradient {
-    @apply bg-[linear-gradient(97.86deg,#a509ff_0%,#34acc7_53.65%,#a134c7_100%)];
+    @apply bg-linear-[97.86deg] from-[#a509ff] from-0% via-[#34acc7] via-[53.65%] to-[#a134c7] to-100%;
 }
 
 @utility gradient-02 {
@@ -26,7 +26,7 @@
 }
 
 @utility gradient-05 {
-    @apply bg-[linear-gradient(180deg,rgba(255,255,255,0.04)_0%,rgba(255,255,255,0)_100%)];
+    @apply bg-linear-to-b from-white/4 to-transparent;
 }
 
 @utility feedback-gradient {
