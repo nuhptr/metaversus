@@ -3,8 +3,6 @@
  * Thin MVVM composition root binding {@link LandingViewModel} to section Views.
  * Zero domain data or business logic is hardcoded here.
  */
-import { metaversusData } from "@models/index";
-import { createLandingViewModel } from "@viewmodels/index";
 import Footer from "@views/components/Footer.astro";
 import Navbar from "@views/components/Navbar.astro";
 import GlowOrb from "@views/components/ui/GlowOrb.astro";
@@ -17,6 +15,9 @@ import HeroSection from "@views/sections/HeroSection.astro";
 import InsightSection from "@views/sections/InsightSection.astro";
 import WhatsNewSection from "@views/sections/WhatsNewSection.astro";
 import WorldsSection from "@views/sections/WorldsSection.astro";
+
+import { metaversusData } from "@models/index";
+import { createLandingViewModel } from "@viewmodels/index";
 
 const vm = createLandingViewModel(metaversusData);
 ---
