@@ -1,0 +1,14 @@
+/**
+ * Design tokens registered with Tailwind CSS v4 @theme.
+ */
+@theme {
+    --color-primary-black: #1a232e;
+    --color-secondary-white: #c7c7c7;
+    --color-surface-card: #323f5d;
+    --color-surface-muted: #5d6680;
+    --color-cta-blue: #25618b;
+
+    --font-sans: "Eudoxus Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --breakpoint-xs: 375px;
+}

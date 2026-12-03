@@ -10,42 +10,44 @@ import TypingText from "@views/components/ui/TypingText.astro";
 
 /** Props accepted by {@link ExploreSection}. */
 export interface Props {
-  worlds: readonly ExploreWorld[];
-  defaultActiveId: string;
+    worlds: readonly ExploreWorld[];
+    defaultActiveId: string;
 }
 
 const { worlds, defaultActiveId } = Astro.props;
 ---
 
 <section class="paddings relative z-10" id="explore">
-  <div class="inner-width mx-auto flex flex-col">
-    <TypingText title="| The World" textStyles="text-center" />
-    <TitleText textStyles="text-center">
-      Choose the world you want <br class="hidden md:block" /> to explore
-    </TitleText>
+    <div class="inner-width mx-auto flex flex-col">
+        <TypingText title="| The World" textStyles="text-center" />
+        <TitleText textStyles="text-center">
+            Choose the world you want <br class="hidden md:block" /> to explore
+        </TitleText>
 
-    <div
-      data-explore-group
-      data-default-world={defaultActiveId}
-      class="mt-[50px] flex min-h-[70vh] flex-col gap-5 lg:flex-row"
-    >
-      {worlds.map((world, index) => (
-        <ExploreCard
-          world={world}
-          index={index}
-          isActive={world.id === defaultActiveId}
-        />
-      ))}
+        <div
+            data-explore-group
+            data-default-world={defaultActiveId}
+            class="mt-[50px] flex min-h-[70vh] flex-col gap-5 lg:flex-row"
+        >
+            {worlds.map((world, index) => (
+                <ExploreCard
+                    world={world}
+                    index={index}
+                    isActive={world.id === defaultActiveId}
+                />
+            ))}
+        </div>
     </div>
-  </div>
 </section>
 
 <script>
-  import { bindExploreCards } from "@viewmodels/explore.store";
+    import { bindExploreCards } from "@viewmodels/explore.store";
 
-  const container = document.querySelector<HTMLElement>("[data-explore-group]");
-  if (container) {
-    const defaultId = container.dataset.defaultWorld ?? "world-1";
-    bindExploreCards(container, defaultId);
-  }
+    const container = document.querySelector<HTMLElement>(
+        "[data-explore-group]",
+    );
+    if (container) {
+        const defaultId = container.dataset.defaultWorld ?? "world-1";
+        bindExploreCards(container, defaultId);
+    }
 </script>

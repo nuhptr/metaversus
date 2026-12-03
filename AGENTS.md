@@ -15,11 +15,11 @@ Follow the 5-directory MVVM layout under `src/`:
 1. `src/models/` — Immutable domain interfaces (`*.model.ts`) and datasets (`*.data.ts`). No UI or framework coupling.
 2. `src/viewmodels/` — Presentation ViewModels (`*.viewmodel.ts`), reactive stores (`*.store.ts`), and DOM controllers (`*.controller.ts`). Depend on `IMetaversusModel` abstractions (DIP), not concrete data files.
 3. `src/views/` — Astro layouts (`layouts/`), reusable UI primitives (`components/ui/`), domain components (`components/`), and page sections (`sections/`). Zero hardcoded domain arrays; pass narrow typed props (ISP).
-4. `src/styles/` — Split Tailwind CSS v4 stylesheets grouped by folder:
-   - `tokens/theme.css` (`@theme` tokens)
-   - `base/reset.css` (base rules & scrollbar helpers)
-   - `utilities/layout.css` (`@utility` helpers)
-   - `effects/gradients.css` & `effects/motion.css` (gradients & reduced-motion-safe reveals)
+4. `src/styles/` — Split Tailwind CSS v4 stylesheets directly under `src/styles/`:
+   - `theme.css` (`@theme` design tokens)
+   - `reset.css` (base rules & scrollbar helpers)
+   - `layout.css` (`@utility` helpers)
+   - `gradients.css` & `motion.css` (ambient gradients & reduced-motion-safe reveals)
    - `global.css` (single entry point)
 5. `src/pages/` — Thin composition roots wiring ViewModels to Views.
 

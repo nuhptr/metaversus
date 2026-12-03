@@ -22,11 +22,7 @@ src/
 │   ├── layouts/     # Base HTML shell & SEO metadata
 │   ├── components/  # Reusable UI primitives (ui/) & presentational components
 │   └── sections/    # Domain page sections composed from components
-├── styles/
-│   ├── tokens/      # Tailwind v4 @theme design tokens
-│   ├── base/        # Base document reset & scrollbar utilities
-│   ├── utilities/   # Custom @utility layout & typography classes
-│   └── effects/     # Ambient glow gradients & compositor motion rules
+├── styles/       # Split Tailwind CSS v4 stylesheets (global, theme, reset, layout, gradients, motion)
 └── pages/        # Thin composition root wiring ViewModels to Views
 ```
 

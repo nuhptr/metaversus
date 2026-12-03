@@ -9,21 +9,21 @@ import TypingText from "@views/components/ui/TypingText.astro";
 
 /** Props accepted by {@link InsightSection}. */
 export interface Props {
-  insights: readonly InsightItem[];
+    insights: readonly InsightItem[];
 }
 
 const { insights } = Astro.props;
 ---
 
 <section class="paddings relative z-10">
-  <div class="inner-width mx-auto flex flex-col">
-    <TypingText title="| Insight" textStyles="text-center" />
-    <TitleText textStyles="text-center">Insight about metaverse</TitleText>
+    <div class="inner-width mx-auto flex flex-col">
+        <TypingText title="| Insight" textStyles="text-center" />
+        <TitleText textStyles="text-center">Insight about metaverse</TitleText>
 
-    <div class="mt-[50px] flex flex-col gap-[30px]">
-      {insights.map((item, index) => (
-        <InsightCard item={item} index={index + 1} />
-      ))}
+        <div class="mt-[50px] flex flex-col gap-[30px]">
+            {insights.map((item, index) => (
+                <InsightCard item={item} index={index + 1} />
+            ))}
+        </div>
     </div>
-  </div>
 </section>

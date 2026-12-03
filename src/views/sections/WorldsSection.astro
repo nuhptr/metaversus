@@ -8,49 +8,49 @@ import TypingText from "@views/components/ui/TypingText.astro";
 
 /** Props accepted by {@link WorldsSection}. */
 export interface Props {
-  markers: readonly WorldPersonMarker[];
+    markers: readonly WorldPersonMarker[];
 }
 
 const { markers } = Astro.props;
 ---
 
 <section class="paddings relative z-10">
-  <div class="inner-width mx-auto flex flex-col">
-    <TypingText title="| People on the world" textStyles="text-center" />
-    <TitleText textStyles="text-center">
-      Track friends around you and invite them to play together in the same
-      world
-    </TitleText>
+    <div class="inner-width mx-auto flex flex-col">
+        <TypingText title="| People on the world" textStyles="text-center" />
+        <TitleText textStyles="text-center">
+            Track friends around you and invite them to play together in the
+            same world
+        </TitleText>
 
-    <div
-      data-reveal="up"
-      style="--reveal-delay: 160ms"
-      class="relative mt-[68px] flex h-[550px] w-full"
-    >
-      <img
-        src="/map.png"
-        alt="Global Metaversus player presence map"
-        loading="lazy"
-        class="h-full w-full object-cover"
-      />
-
-      {markers.map((marker) => (
         <div
-          class:list={[
-            "bg-surface-muted absolute h-[70px] w-[70px] rounded-full p-[6px]",
-            marker.positionClass,
-          ]}
+            data-reveal="up"
+            style="--reveal-delay: 160ms"
+            class="relative mt-[68px] flex h-[550px] w-full"
         >
-          <img
-            src={marker.imgUrl}
-            alt={marker.alt}
-            width="58"
-            height="58"
-            loading="lazy"
-            class="h-full w-full rounded-full object-cover"
-          />
+            <img
+                src="/map.png"
+                alt="Global Metaversus player presence map"
+                loading="lazy"
+                class="h-full w-full object-cover"
+            />
+
+            {markers.map((marker) => (
+                <div
+                    class:list={[
+                        "bg-surface-muted absolute h-[70px] w-[70px] rounded-full p-[6px]",
+                        marker.positionClass,
+                    ]}
+                >
+                    <img
+                        src={marker.imgUrl}
+                        alt={marker.alt}
+                        width="58"
+                        height="58"
+                        loading="lazy"
+                        class="h-full w-full rounded-full object-cover"
+                    />
+                </div>
+            ))}
         </div>
-      ))}
     </div>
-  </div>
 </section>

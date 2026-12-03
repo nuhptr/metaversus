@@ -5,24 +5,24 @@
 
 /** Supported ambient gradient variants. */
 export type GlowVariant =
-  | "gradient-01"
-  | "gradient-02"
-  | "gradient-03"
-  | "gradient-04"
-  | "gradient-05"
-  | "feedback-gradient"
-  | "footer-gradient";
+    | "gradient-01"
+    | "gradient-02"
+    | "gradient-03"
+    | "gradient-04"
+    | "gradient-05"
+    | "feedback-gradient"
+    | "footer-gradient";
 
 /** Props accepted by {@link GlowOrb}. */
 export interface Props {
-  variant: GlowVariant;
-  class?: string;
+    variant: GlowVariant;
+    class?: string;
 }
 
 const { variant, class: className = "" } = Astro.props;
 ---
 
 <div
-  aria-hidden="true"
-  class:list={["pointer-events-none", variant, className]}
+    aria-hidden="true"
+    class:list={["pointer-events-none", variant, className]}
 ></div>

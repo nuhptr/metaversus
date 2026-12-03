@@ -8,9 +8,9 @@ export type WorldChangeListener = (activeWorldId: string) => void;
 
 /** Minimal reactive state container for active world selection. */
 export interface IExploreStore {
-  getActiveId(): string;
-  selectWorld(worldId: string): void;
-  subscribe(listener: WorldChangeListener): () => void;
+    getActiveId(): string;
+    selectWorld(worldId: string): void;
+    subscribe(listener: WorldChangeListener): () => void;
 }
 
 /**
@@ -18,24 +18,24 @@ export interface IExploreStore {
  * @param initialWorldId Default active world identifier.
  */
 export function createExploreStore(initialWorldId: string): IExploreStore {
-  let activeId = initialWorldId;
-  const listeners = new Set<WorldChangeListener>();
+    let activeId = initialWorldId;
+    const listeners = new Set<WorldChangeListener>();
 
-  return {
-    getActiveId: () => activeId,
-    selectWorld(worldId: string) {
-      if (!worldId || worldId === activeId) return;
-      activeId = worldId;
-      listeners.forEach((listener) => listener(activeId));
-    },
-    subscribe(listener: WorldChangeListener) {
-      listeners.add(listener);
-      listener(activeId);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
-  };
+    return {
+        getActiveId: () => activeId,
+        selectWorld(worldId: string) {
+            if (!worldId || worldId === activeId) return;
+            activeId = worldId;
+            listeners.forEach((listener) => listener(activeId));
+        },
+        subscribe(listener: WorldChangeListener) {
+            listeners.add(listener);
+            listener(activeId);
+            return () => {
+                listeners.delete(listener);
+            };
+        },
+    };
 }
 
 /**
@@ -44,33 +44,33 @@ export function createExploreStore(initialWorldId: string): IExploreStore {
  * @param initialWorldId Default active world identifier.
  */
 export function bindExploreCards(
-  container: HTMLElement,
-  initialWorldId: string,
+    container: HTMLElement,
+    initialWorldId: string,
 ): () => void {
-  const cards = Array.from(
-    container.querySelectorAll<HTMLElement>("[data-explore-card]"),
-  );
-  const store = createExploreStore(initialWorldId);
+    const cards = Array.from(
+        container.querySelectorAll<HTMLElement>("[data-explore-card]"),
+    );
+    const store = createExploreStore(initialWorldId);
 
-  const syncDom = (activeId: string) => {
-    cards.forEach((card) => {
-      const isActive = card.dataset.worldId === activeId;
-      card.dataset.active = String(isActive);
-      card.setAttribute("aria-expanded", String(isActive));
-    });
-  };
+    const syncDom = (activeId: string) => {
+        cards.forEach((card) => {
+            const isActive = card.dataset.worldId === activeId;
+            card.dataset.active = String(isActive);
+            card.setAttribute("aria-expanded", String(isActive));
+        });
+    };
 
-  const handleClick = (event: Event) => {
-    const target = event.currentTarget as HTMLElement | null;
-    const worldId = target?.dataset.worldId;
-    if (worldId) store.selectWorld(worldId);
-  };
+    const handleClick = (event: Event) => {
+        const target = event.currentTarget as HTMLElement | null;
+        const worldId = target?.dataset.worldId;
+        if (worldId) store.selectWorld(worldId);
+    };
 
-  const unsubscribe = store.subscribe(syncDom);
-  cards.forEach((card) => card.addEventListener("click", handleClick));
+    const unsubscribe = store.subscribe(syncDom);
+    cards.forEach((card) => card.addEventListener("click", handleClick));
 
-  return () => {
-    unsubscribe();
-    cards.forEach((card) => card.removeEventListener("click", handleClick));
-  };
+    return () => {
+        unsubscribe();
+        cards.forEach((card) => card.removeEventListener("click", handleClick));
+    };
 }
