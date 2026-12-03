@@ -1,0 +1,29 @@
+/**
+ * Base document rules and scrollbar helpers.
+ */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-primary-black);
+    color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
