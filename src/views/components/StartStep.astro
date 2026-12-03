@@ -6,17 +6,17 @@ import type { StartingStep } from "@models/index";
 
 /** Props accepted by {@link StartStep}. */
 export interface Props {
-  step: StartingStep;
+    step: StartingStep;
 }
 
 const { step } = Astro.props;
 ---
 
 <li class="flex-center flex-row">
-  <div class="flex-center bg-surface-card h-[70px] w-[70px] shrink-0 rounded-[24px]">
-    <span class="text-[20px] font-bold text-white">{step.number}</span>
-  </div>
-  <p class="ml-[30px] flex-1 text-[18px] leading-[32px] font-normal text-[#b0b0b0]">
-    {step.text}
-  </p>
+    <div class="flex-center bg-surface-card size-17.5 shrink-0 rounded-3xl">
+        <span class="text-xl font-bold text-white">{step.number}</span>
+    </div>
+    <p class="ml-7.5 flex-1 text-lg leading-8 font-normal text-[#b0b0b0]">
+        {step.text}
+    </p>
 </li>

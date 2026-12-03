@@ -1,0 +1,38 @@
+/**
+ * Ambient glow gradients and glassmorphism surface treatments using Tailwind CSS v4.
+ */
+@utility gradient-01 {
+    @apply bg-[linear-gradient(270deg,hsl(295deg_76%_51%)_0%,hsl(284deg_70%_73%)_26%,hsl(257deg_70%_86%)_39%,hsl(202deg_92%_90%)_50%,hsl(215deg_77%_81%)_61%,hsl(221deg_73%_70%)_74%,hsl(220deg_76%_51%)_100%)] blur-[125px];
+}
+
+@utility hero-gradient {
+    @apply bg-[linear-gradient(97.86deg,#a509ff_0%,#34acc7_53.65%,#a134c7_100%)];
+}
+
+@utility gradient-02 {
+    @apply absolute top-0 right-0 h-109.5 w-50 bg-[#7aebfb] blur-[190px];
+}
+
+@utility glassmorphism {
+    @apply border border-white/18 bg-white/25 shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] backdrop-blur-xs;
+}
+
+@utility gradient-03 {
+    @apply absolute top-[5%] left-[20%] h-200 w-101 rotate-[-114.2deg] bg-[#9542e8]/35 blur-[175px];
+}
+
+@utility gradient-04 {
+    @apply absolute top-[10%] left-[30%] h-screen w-76 rotate-[-53.13deg] bg-[#2d4898]/75 blur-[200px];
+}
+
+@utility gradient-05 {
+    @apply bg-[linear-gradient(180deg,rgba(255,255,255,0.04)_0%,rgba(255,255,255,0)_100%)];
+}
+
+@utility feedback-gradient {
+    @apply absolute top-0 left-0 h-79 w-50 bg-[#8d39a3] blur-[175px];
+}
+
+@utility footer-gradient {
+    @apply absolute bottom-0 left-[37%] h-25 w-125 bg-[#65c4fa] blur-[150px];
+}

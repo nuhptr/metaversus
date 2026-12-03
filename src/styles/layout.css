@@ -1,0 +1,30 @@
+/**
+ * Reusable layout and typography utilities defined via Tailwind CSS v4 @utility.
+ */
+@utility inner-width {
+    @apply w-full 2xl:max-w-7xl;
+}
+
+@utility paddings {
+    @apply px-6 py-12 xs:p-8 sm:p-16;
+}
+
+@utility y-paddings {
+    @apply py-12 xs:py-8 sm:py-16;
+}
+
+@utility x-paddings {
+    @apply px-6 sm:px-16;
+}
+
+@utility flex-center {
+    @apply flex items-center justify-center;
+}
+
+@utility hero-heading {
+    @apply text-[44px] leading-[64.4px] font-bold text-white uppercase sm:text-[60px] sm:leading-[74.4px] md:text-[100px] md:leading-[114.4px] lg:text-[144px] lg:leading-[158.4px];
+}
+
+@utility hero-d-text {
+    @apply mx-1.5 h-9.5 w-15 rounded-r-[50px] border-[9px] border-white sm:mx-2 sm:h-12 sm:w-20 md:h-27 md:w-53 md:border-18;
+}

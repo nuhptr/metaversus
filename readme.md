@@ -7,6 +7,7 @@ A modern metaverse landing page built with **Astro**, **TypeScript**, and **Tail
 ## Tech Stack
 
 - **Framework**: [Astro 7](https://astro.build/)
+- **State Management**: [Nanostores](https://github.com/nanostores/nanostores)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`, modularized under `src/styles/`)
 - **Language**: TypeScript (`strict` mode)
 - **Formatting**: Prettier (`prettier-plugin-astro`, `prettier-plugin-tailwindcss`)
@@ -22,28 +23,24 @@ src/
 │   ├── layouts/     # Base HTML shell & SEO metadata
 │   ├── components/  # Reusable UI primitives (ui/) & presentational components
 │   └── sections/    # Domain page sections composed from components
-├── styles/
-│   ├── tokens/      # Tailwind v4 @theme design tokens
-│   ├── base/        # Base document reset & scrollbar utilities
-│   ├── utilities/   # Custom @utility layout & typography classes
-│   └── effects/     # Ambient glow gradients & compositor motion rules
+├── styles/       # Split Tailwind CSS v4 stylesheets (global, theme, reset, layout, gradients, motion)
 └── pages/        # Thin composition root wiring ViewModels to Views
 ```
 
 ## Getting Started
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 ### Available Scripts
 
 | Command                | Description                              |
 | ---------------------- | ---------------------------------------- |
-| `npm run dev`          | Start local Astro dev server             |
-| `npm run build`        | Build production static bundle to `dist` |
-| `npm run preview`      | Preview production build locally         |
-| `npm run check`        | Run Astro & TypeScript diagnostics       |
-| `npm run format`       | Format codebase with Prettier            |
-| `npm run format:check` | Verify Prettier formatting               |
+| `bun run dev`          | Start local Astro dev server             |
+| `bun run build`        | Build production static bundle to `dist` |
+| `bun run preview`      | Preview production build locally         |
+| `bun run check`        | Run Astro & TypeScript diagnostics       |
+| `bun run format`       | Format codebase with Prettier            |
+| `bun run format:check` | Verify Prettier formatting               |

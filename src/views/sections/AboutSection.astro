@@ -8,40 +8,42 @@ import TypingText from "@views/components/ui/TypingText.astro";
 
 /** Props accepted by {@link AboutSection}. */
 export interface Props {
-  segments: readonly CopySegment[];
+    segments: readonly CopySegment[];
 }
 
 const { segments } = Astro.props;
 ---
 
 <section class="paddings relative z-10">
-  <GlowOrb variant="gradient-02" />
-  <div class="inner-width flex-center mx-auto flex-col">
-    <TypingText title="| About Metaversus" textStyles="text-center" />
+    <GlowOrb variant="gradient-02" />
+    <div class="inner-width flex-center mx-auto flex-col">
+        <TypingText title="| About Metaversus" textStyles="text-center" />
 
-    <p
-      data-reveal="up"
-      style="--reveal-delay: 120ms"
-      class="text-secondary-white mt-[8px] text-center text-[20px] leading-[36px] font-normal sm:text-[32px] sm:leading-[54px]"
-    >
-      {segments.map((segment) =>
-        segment.highlight ? (
-          <strong class="font-extrabold text-white">{segment.text}</strong>
-        ) : (
-          segment.text
-        ),
-      )}
-    </p>
+        <p
+            data-reveal="up"
+            style="--reveal-delay: 120ms"
+            class="text-secondary-white mt-2 text-center text-xl leading-9 font-normal sm:text-[32px] sm:leading-13.5"
+        >
+            {segments.map((segment) =>
+                segment.highlight ? (
+                    <strong class="font-extrabold text-white">
+                        {segment.text}
+                    </strong>
+                ) : (
+                    segment.text
+                ),
+            )}
+        </p>
 
-    <img
-      data-reveal="up"
-      style="--reveal-delay: 200ms"
-      src="/arrow-down.svg"
-      alt=""
-      width="18"
-      height="28"
-      loading="lazy"
-      class="mt-[28px] h-[28px] w-[18px] object-contain"
-    />
-  </div>
+        <img
+            data-reveal="up"
+            style="--reveal-delay: 200ms"
+            src="/arrow-down.svg"
+            alt=""
+            width="18"
+            height="28"
+            loading="lazy"
+            class="mt-7 h-7 w-4.5 object-contain"
+        />
+    </div>
 </section>

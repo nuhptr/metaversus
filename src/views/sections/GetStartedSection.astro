@@ -9,35 +9,35 @@ import TypingText from "@views/components/ui/TypingText.astro";
 
 /** Props accepted by {@link GetStartedSection}. */
 export interface Props {
-  steps: readonly StartingStep[];
+    steps: readonly StartingStep[];
 }
 
 const { steps } = Astro.props;
 ---
 
 <section class="paddings relative z-10">
-  <div class="inner-width mx-auto flex flex-col gap-8 lg:flex-row">
-    <div data-reveal="planet-left" class="flex-center flex-1">
-      <img
-        src="/get-started.png"
-        alt="Metaversus floating planet illustration"
-        loading="lazy"
-        class="h-[90%] w-[90%] object-contain"
-      />
-    </div>
+    <div class="inner-width mx-auto flex flex-col gap-8 lg:flex-row">
+        <div data-reveal="planet-left" class="flex-center flex-1">
+            <img
+                src="/get-started.png"
+                alt="Metaversus floating planet illustration"
+                loading="lazy"
+                class="size-[90%] object-contain"
+            />
+        </div>
 
-    <div
-      data-reveal="left"
-      style="--reveal-delay: 140ms"
-      class="flex flex-[0.75] flex-col justify-center"
-    >
-      <TypingText title="| How Metaversus Works" />
-      <TitleText>Get Started with just a few clicks</TitleText>
-      <ol class="mt-[31px] flex max-w-[380px] list-none flex-col gap-[24px] p-0">
-        {steps.map((step) => (
-          <StartStep step={step} />
-        ))}
-      </ol>
+        <div
+            data-reveal="left"
+            style="--reveal-delay: 140ms"
+            class="flex flex-[0.75] flex-col justify-center"
+        >
+            <TypingText title="| How Metaversus Works" />
+            <TitleText>Get Started with just a few clicks</TitleText>
+            <ol class="mt-7.75 flex max-w-95 list-none flex-col gap-6 p-0">
+                {steps.map((step) => (
+                    <StartStep step={step} />
+                ))}
+            </ol>
+        </div>
     </div>
-  </div>
 </section>

@@ -1,0 +1,16 @@
+/**
+ * Base document rules and scrollbar helpers using Tailwind CSS v4.
+ */
+@layer base {
+    html {
+        @apply bg-primary-black font-sans text-white motion-safe:scroll-smooth;
+    }
+
+    * {
+        @apply box-border;
+    }
+}
+
+@utility no-scrollbar {
+    @apply scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden;
+}

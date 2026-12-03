@@ -22,36 +22,36 @@ const vm = createLandingViewModel(metaversusData);
 ---
 
 <BaseLayout title={vm.site.title} description={vm.site.description}>
-  <div class="bg-primary-black overflow-hidden">
-    <Navbar brand={vm.site.brand} />
+    <div class="bg-primary-black overflow-hidden">
+        <Navbar brand={vm.site.brand} />
 
-    <main>
-      <HeroSection />
+        <main>
+            <HeroSection />
 
-      <div class="relative">
-        <AboutSection segments={vm.aboutSegments} />
-        <GlowOrb variant="gradient-03" class="z-0" />
-        <ExploreSection
-          worlds={vm.exploreWorlds}
-          defaultActiveId={vm.defaultWorldId}
-        />
-      </div>
+            <div class="relative">
+                <AboutSection segments={vm.aboutSegments} />
+                <GlowOrb variant="gradient-03" class="z-0" />
+                <ExploreSection
+                    worlds={vm.exploreWorlds}
+                    defaultActiveId={vm.defaultWorldId}
+                />
+            </div>
 
-      <div class="relative">
-        <GetStartedSection steps={vm.startingSteps} />
-        <GlowOrb variant="gradient-04" class="z-0" />
-        <WhatsNewSection features={vm.newFeatures} />
-      </div>
+            <div class="relative">
+                <GetStartedSection steps={vm.startingSteps} />
+                <GlowOrb variant="gradient-04" class="z-0" />
+                <WhatsNewSection features={vm.newFeatures} />
+            </div>
 
-      <WorldsSection markers={vm.worldMarkers} />
+            <WorldsSection markers={vm.worldMarkers} />
 
-      <div class="relative">
-        <InsightSection insights={vm.insights} />
-        <GlowOrb variant="gradient-05" class="z-0" />
-        <FeedbackSection feedback={vm.feedback} />
-      </div>
-    </main>
+            <div class="relative">
+                <InsightSection insights={vm.insights} />
+                <GlowOrb variant="gradient-05" class="z-0" />
+                <FeedbackSection feedback={vm.feedback} />
+            </div>
+        </main>
 
-    <Footer footer={vm.footer} socials={vm.socials} />
-  </div>
+        <Footer footer={vm.footer} socials={vm.socials} />
+    </div>
 </BaseLayout>

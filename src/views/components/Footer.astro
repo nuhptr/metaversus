@@ -7,65 +7,65 @@ import GlowOrb from "@views/components/ui/GlowOrb.astro";
 
 /** Props accepted by {@link Footer}. */
 export interface Props {
-  footer: FooterContent;
-  socials: readonly SocialLink[];
+    footer: FooterContent;
+    socials: readonly SocialLink[];
 }
 
 const { footer, socials } = Astro.props;
 ---
 
 <footer id="footer" class="paddings relative py-8" data-reveal="up">
-  <GlowOrb variant="footer-gradient" />
+    <GlowOrb variant="footer-gradient" />
 
-  <div class="inner-width relative z-10 mx-auto flex flex-col gap-8">
-    <div class="flex flex-wrap items-center justify-between gap-5">
-      <h2 class="text-[44px] font-bold text-white md:text-[64px]">
-        {footer.heading}
-      </h2>
-      <a
-        href="#explore"
-        class="bg-cta-blue flex h-fit items-center gap-[12px] rounded-[32px] px-6 py-4 transition-opacity hover:opacity-90"
-      >
-        <img
-          src={footer.ctaIconUrl}
-          alt=""
-          width="24"
-          height="24"
-          loading="lazy"
-          class="h-[24px] w-[24px] object-contain"
-        />
-        <span class="text-[16px] font-normal text-white uppercase">
-          {footer.ctaLabel}
-        </span>
-      </a>
-    </div>
-
-    <div class="flex flex-col">
-      <div class="mb-[50px] h-[2px] bg-white opacity-10"></div>
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <p class="text-[24px] font-extrabold text-white">{footer.brand}</p>
-        <p class="text-[14px] font-normal text-white opacity-50">
-          {footer.copyright}
-        </p>
-        <div class="flex gap-6">
-          {socials.map((social) => (
+    <div class="inner-width relative z-10 mx-auto flex flex-col gap-8">
+        <div class="flex flex-wrap items-center justify-between gap-5">
+            <h2 class="text-[44px] font-bold text-white md:text-[64px]">
+                {footer.heading}
+            </h2>
             <a
-              href={social.href}
-              aria-label={social.name}
-              class="transition-opacity hover:opacity-80"
+                href="#explore"
+                class="bg-cta-blue flex h-fit items-center gap-3 rounded-4xl px-6 py-4 transition-opacity hover:opacity-90"
             >
-              <img
-                src={social.url}
-                alt={social.name}
-                width="24"
-                height="24"
-                loading="lazy"
-                class="h-[24px] w-[24px] object-contain"
-              />
+                <img
+                    src={footer.ctaIconUrl}
+                    alt=""
+                    width="24"
+                    height="24"
+                    loading="lazy"
+                    class="size-6 object-contain"
+                />
+                <span class="text-base font-normal text-white uppercase">
+                    {footer.ctaLabel}
+                </span>
             </a>
-          ))}
         </div>
-      </div>
+
+        <div class="flex flex-col">
+            <div class="mb-12.5 h-0.5 bg-white opacity-10"></div>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <p class="text-2xl font-extrabold text-white">{footer.brand}</p>
+                <p class="text-sm font-normal text-white opacity-50">
+                    {footer.copyright}
+                </p>
+                <div class="flex gap-6">
+                    {socials.map((social) => (
+                        <a
+                            href={social.href}
+                            aria-label={social.name}
+                            class="transition-opacity hover:opacity-80"
+                        >
+                            <img
+                                src={social.url}
+                                alt={social.name}
+                                width="24"
+                                height="24"
+                                loading="lazy"
+                                class="size-6 object-contain"
+                            />
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
 </footer>
