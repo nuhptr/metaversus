@@ -24,7 +24,7 @@ const { features } = Astro.props;
         >
             <TypingText title="| What's New?" />
             <TitleText>What's new about Metaversus?</TitleText>
-            <div class="mt-[48px] flex flex-wrap justify-between gap-[24px]">
+            <div class="mt-12 flex flex-wrap justify-between gap-6">
                 {features.map((feature) => (
                     <NewFeature feature={feature} />
                 ))}
@@ -36,7 +36,7 @@ const { features } = Astro.props;
                 src="/whats-new.png"
                 alt="Metaversus new features planet illustration"
                 loading="lazy"
-                class="h-[90%] w-[90%] object-contain"
+                class="size-[90%] object-contain"
             />
         </div>
     </div>

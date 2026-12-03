@@ -37,14 +37,15 @@ Configured in `tsconfig.json` (without deprecated `baseUrl`):
 - **File Length Limit**: Keep every source file strictly under **120 lines**. Split cohesive modules before approaching the limit.
 - **Documentation**: Document modules, interfaces, classes, factories, components, and helpers with JSDoc (`/** ... */`).
 - **Motion & Performance**: Opt in to scroll reveals via `@media (prefers-reduced-motion: no-preference)`, animate compositor properties (`opacity`, `transform`), set `fetchpriority="high"` on the Hero LCP image, and use `loading="lazy"` on below-the-fold images.
-- **Formatting**: Run `npm run format` and `npm run check` before committing.
+- **Package Manager**: Always use `bun` (`bun install`, `bun run`, `bunx`).
+- **Formatting**: Run `bun run format` and `bun run check` before committing.
 
 ## Verification Commands
 
 ```bash
-npm run format:check
-npm run check
-npm run build
+bun run format:check
+bun run check
+bun run build
 ```
 
 ## Git Workflow

@@ -23,21 +23,21 @@ const delay = `${index * 120}ms`;
         src={item.imgUrl}
         alt={item.title}
         loading="lazy"
-        class="h-[250px] w-full rounded-[32px] object-cover md:w-[270px]"
+        class="h-62.5 w-full rounded-4xl object-cover md:w-67.5"
     />
     <div class="flex w-full items-center justify-between">
-        <div class="flex max-w-[650px] flex-1 flex-col md:ml-[62px]">
+        <div class="flex max-w-162.5 flex-1 flex-col md:ml-15.5">
             <h3 class="text-[26px] font-normal text-white lg:text-[42px]">
                 {item.title}
             </h3>
-            <p class="text-secondary-white mt-[16px] text-[14px] font-normal lg:text-[20px]">
+            <p class="text-secondary-white mt-4 text-sm font-normal lg:text-xl">
                 {item.subtitle}
             </p>
         </div>
 
         <div
             aria-hidden="true"
-            class="hidden h-[100px] w-[100px] shrink-0 items-center justify-center rounded-full border border-white bg-transparent lg:flex"
+            class="hidden size-25 shrink-0 items-center justify-center rounded-full border border-white bg-transparent lg:flex"
         >
             <img
                 src="/arrow.svg"
@@ -45,7 +45,7 @@ const delay = `${index * 120}ms`;
                 width="40"
                 height="40"
                 loading="lazy"
-                class="h-[40%] w-[40%] object-contain"
+                class="size-2/5 object-contain"
             />
         </div>
     </div>

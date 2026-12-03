@@ -20,7 +20,7 @@ const { insights } = Astro.props;
         <TypingText title="| Insight" textStyles="text-center" />
         <TitleText textStyles="text-center">Insight about metaverse</TitleText>
 
-        <div class="mt-[50px] flex flex-col gap-[30px]">
+        <div class="mt-12.5 flex flex-col gap-7.5">
             {insights.map((item, index) => (
                 <InsightCard item={item} index={index + 1} />
             ))}

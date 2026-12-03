@@ -29,17 +29,17 @@ src/
 ## Getting Started
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 ### Available Scripts
 
 | Command                | Description                              |
 | ---------------------- | ---------------------------------------- |
-| `npm run dev`          | Start local Astro dev server             |
-| `npm run build`        | Build production static bundle to `dist` |
-| `npm run preview`      | Preview production build locally         |
-| `npm run check`        | Run Astro & TypeScript diagnostics       |
-| `npm run format`       | Format codebase with Prettier            |
-| `npm run format:check` | Verify Prettier formatting               |
+| `bun run dev`          | Start local Astro dev server             |
+| `bun run build`        | Build production static bundle to `dist` |
+| `bun run preview`      | Preview production build locally         |
+| `bun run check`        | Run Astro & TypeScript diagnostics       |
+| `bun run format`       | Format codebase with Prettier            |
+| `bun run format:check` | Verify Prettier formatting               |

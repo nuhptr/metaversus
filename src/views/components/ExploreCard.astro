@@ -24,34 +24,34 @@ const delay = `${index * 120}ms`;
     data-reveal="right"
     aria-expanded={isActive}
     style={`--reveal-delay: ${delay}`}
-    class="explore-card relative flex h-[700px] min-w-[170px] cursor-pointer items-center justify-center overflow-hidden rounded-[24px] border-0 bg-transparent p-0 text-left"
+    class="explore-card relative flex h-175 min-w-42.5 cursor-pointer items-center justify-center overflow-hidden rounded-3xl border-0 bg-transparent p-0 text-left"
 >
     <img
         src={world.imgUrl}
         alt={world.title}
         loading="lazy"
-        class="absolute inset-0 h-full w-full rounded-[24px] object-cover"
+        class="absolute inset-0 size-full rounded-3xl object-cover"
     />
 
-    <h3 class="explore-card-collapsed absolute z-10 text-[18px] font-semibold text-white sm:text-[26px] lg:bottom-20 lg:origin-[0,0] lg:rotate-[-90deg]">
+    <h3 class="explore-card-collapsed absolute z-10 text-lg font-semibold text-white sm:text-[26px] lg:bottom-20 lg:origin-top-left lg:-rotate-90">
         {world.title}
     </h3>
 
-    <div class="explore-card-expanded absolute bottom-0 left-0 z-10 flex w-full flex-col justify-start rounded-b-[24px] bg-black/50 p-8">
-        <div class="flex-center glassmorphism mb-[16px] h-[60px] w-[60px] rounded-[24px]">
+    <div class="explore-card-expanded absolute bottom-0 left-0 z-10 flex w-full flex-col justify-start rounded-b-3xl bg-black/50 p-8">
+        <div class="flex-center glassmorphism mb-4 size-15 rounded-3xl">
             <img
                 src="/headset.svg"
                 alt=""
                 width="30"
                 height="30"
                 loading="lazy"
-                class="h-1/2 w-1/2 object-contain"
+                class="size-1/2 object-contain"
             />
         </div>
-        <p class="text-[16px] leading-[20px] font-normal text-white uppercase">
+        <p class="text-base leading-5 font-normal text-white uppercase">
             Enter the Metaverse
         </p>
-        <h3 class="mt-[24px] text-[24px] font-semibold text-white sm:text-[32px]">
+        <h3 class="mt-6 text-2xl font-semibold text-white sm:text-[32px]">
             {world.title}
         </h3>
     </div>

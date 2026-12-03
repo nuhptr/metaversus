@@ -22,7 +22,7 @@ const { steps } = Astro.props;
                 src="/get-started.png"
                 alt="Metaversus floating planet illustration"
                 loading="lazy"
-                class="h-[90%] w-[90%] object-contain"
+                class="size-[90%] object-contain"
             />
         </div>
 
@@ -33,7 +33,7 @@ const { steps } = Astro.props;
         >
             <TypingText title="| How Metaversus Works" />
             <TitleText>Get Started with just a few clicks</TitleText>
-            <ol class="mt-[31px] flex max-w-[380px] list-none flex-col gap-[24px] p-0">
+            <ol class="mt-[31px] flex max-w-95 list-none flex-col gap-6 p-0">
                 {steps.map((step) => (
                     <StartStep step={step} />
                 ))}
