@@ -1,6 +1,7 @@
 /**
  * Scroll-reveal Presenter using Nanostores and IntersectionObserver.
- * Keeps content visible by default and enables reveal motion once JS initializes.
+ * Defers observation by two animation frames so above-the-fold Hero elements
+ * paint their hidden initial offset before smoothly transitioning into view.
  */
 import { atom, type WritableAtom } from "nanostores";
 
@@ -17,10 +18,14 @@ export function initializeScrollReveals(
     const revealTargets = Array.from(
         rootNode.querySelectorAll<HTMLElement>("[data-reveal]"),
     );
-    if (revealTargets.length === 0) return () => {};
+
+    if (revealTargets.length === 0) {
+        return () => {};
+    }
 
     if (!("IntersectionObserver" in window)) {
         $revealReady.set(false);
+
         return () => {};
     }
 
@@ -34,24 +39,37 @@ export function initializeScrollReveals(
 
     $revealReady.set(true);
 
-    const observer = new IntersectionObserver(
-        (intersectionEntries) => {
-            intersectionEntries.forEach((intersectionEntry) => {
-                if (!intersectionEntry.isIntersecting) return;
+    let observer: IntersectionObserver | null = null;
+    let outerFrameId = 0;
+    let innerFrameId = 0;
 
-                const revealElement = intersectionEntry.target as HTMLElement;
+    outerFrameId = window.requestAnimationFrame(() => {
+        innerFrameId = window.requestAnimationFrame(() => {
+            observer = new IntersectionObserver(
+                (intersectionEntries) => {
+                    intersectionEntries.forEach((intersectionEntry) => {
+                        if (!intersectionEntry.isIntersecting) return;
 
-                revealElement.dataset.revealed = "true";
-                observer.unobserve(revealElement);
-            });
-        },
-        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
-    );
+                        const revealElement =
+                            intersectionEntry.target as HTMLElement;
 
-    revealTargets.forEach((revealElement) => observer.observe(revealElement));
+                        revealElement.dataset.revealed = "true";
+                        observer?.unobserve(revealElement);
+                    });
+                },
+                { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
+            );
+
+            revealTargets.forEach((revealElement) =>
+                observer?.observe(revealElement),
+            );
+        });
+    });
 
     return () => {
+        window.cancelAnimationFrame(outerFrameId);
+        window.cancelAnimationFrame(innerFrameId);
         unsubscribe();
-        observer.disconnect();
+        observer?.disconnect();
     };
 }

@@ -17,18 +17,20 @@ const delay = `${index * 120}ms`;
 <article
     data-reveal="up"
     style={`--reveal-delay: ${delay}`}
-    class="flex flex-col gap-4 md:flex-row"
+    class="group flex flex-col gap-4 md:flex-row"
 >
-    <img
-        src={item.imageUrl}
-        alt={item.title}
-        loading="lazy"
-        decoding="async"
-        class="h-62.5 w-full rounded-4xl object-cover md:w-67.5"
-    />
+    <div class="h-62.5 w-full overflow-hidden rounded-4xl md:w-67.5">
+        <img
+            src={item.imageUrl}
+            alt={item.title}
+            loading="lazy"
+            decoding="async"
+            class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+    </div>
     <div class="flex w-full items-center justify-between">
         <div class="flex max-w-162.5 flex-1 flex-col md:ml-15.5">
-            <h3 class="text-[26px] font-normal text-white lg:text-[42px]">
+            <h3 class="text-[26px] font-normal text-white transition-colors duration-300 group-hover:text-cyan-200 lg:text-[42px]">
                 {item.title}
             </h3>
             <p class="text-secondary-white mt-4 text-sm font-normal lg:text-xl">
@@ -38,7 +40,7 @@ const delay = `${index * 120}ms`;
 
         <div
             aria-hidden="true"
-            class="hidden size-25 shrink-0 items-center justify-center rounded-full border border-white bg-transparent lg:flex"
+            class="hidden size-25 shrink-0 items-center justify-center rounded-full border border-white bg-transparent transition-all duration-300 group-hover:scale-105 group-hover:border-cyan-300 group-hover:bg-white/10 lg:flex"
         >
             <img
                 src="/arrow.svg"
@@ -47,7 +49,7 @@ const delay = `${index * 120}ms`;
                 height="40"
                 loading="lazy"
                 decoding="async"
-                class="size-2/5 object-contain"
+                class="size-2/5 object-contain transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
             />
         </div>
     </div>
