@@ -4,8 +4,9 @@
     "exclude": ["dist"],
     "compilerOptions": {
         "paths": {
+            "@data/*": ["./src/data/*"],
             "@models/*": ["./src/models/*"],
-            "@viewmodels/*": ["./src/viewmodels/*"],
+            "@presenters/*": ["./src/presenters/*"],
             "@views/*": ["./src/views/*"],
             "@styles/*": ["./src/styles/*"]
         }

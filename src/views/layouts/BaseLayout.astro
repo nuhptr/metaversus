@@ -31,8 +31,8 @@ const { title, description } = Astro.props;
     <body class="bg-primary-black text-white antialiased">
         <slot />
         <script>
-            import { initScrollReveals } from "@viewmodels/reveal.controller";
-            initScrollReveals();
+            import { initializeScrollReveals } from "@presenters/reveal.presenter";
+            initializeScrollReveals();
         </script>
     </body>
 </html>

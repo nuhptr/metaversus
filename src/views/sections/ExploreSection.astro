@@ -1,7 +1,7 @@
 ---
 /**
  * Explore section rendering interactive expandable metaverse world cards.
- * Connects to {@link bindExploreCards} in the ViewModel layer.
+ * Connects to {@link bindExploreCards} in the Presenter layer.
  */
 import type { ExploreWorld } from "@models/index";
 import ExploreCard from "@views/components/ExploreCard.astro";
@@ -41,13 +41,14 @@ const { worlds, defaultActiveId } = Astro.props;
 </section>
 
 <script>
-    import { bindExploreCards } from "@viewmodels/explore.store";
+    import { bindExploreCards } from "@presenters/explore.presenter";
 
-    const container = document.querySelector<HTMLElement>(
+    const sectionContainer = document.querySelector<HTMLElement>(
         "[data-explore-group]",
     );
-    if (container) {
-        const defaultId = container.dataset.defaultWorld ?? "world-1";
-        bindExploreCards(container, defaultId);
+    if (sectionContainer) {
+        const defaultWorldId =
+            sectionContainer.dataset.defaultWorld ?? "world-1";
+        bindExploreCards(sectionContainer, defaultWorldId);
     }
 </script>

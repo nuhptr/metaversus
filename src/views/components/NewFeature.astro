@@ -15,11 +15,12 @@ const { feature } = Astro.props;
 <article class="flex min-w-52.5 flex-1 flex-col sm:max-w-62.5">
     <div class="flex-center bg-surface-card size-17.5 rounded-3xl">
         <img
-            src={feature.imgUrl}
+            src={feature.imageUrl}
             alt=""
             width="35"
             height="35"
             loading="lazy"
+            decoding="async"
             class="size-1/2 object-contain"
         />
     </div>

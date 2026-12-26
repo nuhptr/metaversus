@@ -27,9 +27,10 @@ const delay = `${index * 120}ms`;
     class="group relative flex h-175 min-w-42.5 flex-2 cursor-pointer items-center justify-center overflow-hidden rounded-3xl border-0 bg-transparent p-0 text-left data-[active=true]:flex-10 lg:flex-[0.5] lg:data-[active=true]:flex-[3.5]"
 >
     <img
-        src={world.imgUrl}
+        src={world.imageUrl}
         alt={world.title}
         loading="lazy"
+        decoding="async"
         class="absolute inset-0 size-full rounded-3xl object-cover"
     />
 
@@ -45,6 +46,7 @@ const delay = `${index * 120}ms`;
                 width="30"
                 height="30"
                 loading="lazy"
+                decoding="async"
                 class="size-1/2 object-contain"
             />
         </div>

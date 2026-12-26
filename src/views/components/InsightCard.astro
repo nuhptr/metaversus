@@ -20,9 +20,10 @@ const delay = `${index * 120}ms`;
     class="flex flex-col gap-4 md:flex-row"
 >
     <img
-        src={item.imgUrl}
+        src={item.imageUrl}
         alt={item.title}
         loading="lazy"
+        decoding="async"
         class="h-62.5 w-full rounded-4xl object-cover md:w-67.5"
     />
     <div class="flex w-full items-center justify-between">
@@ -45,6 +46,7 @@ const delay = `${index * 120}ms`;
                 width="40"
                 height="40"
                 loading="lazy"
+                decoding="async"
                 class="size-2/5 object-contain"
             />
         </div>

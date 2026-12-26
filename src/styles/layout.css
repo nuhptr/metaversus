@@ -28,3 +28,8 @@
 @utility hero-d-text {
     @apply mx-1.5 h-9.5 w-15 rounded-r-[50px] border-[9px] border-white sm:mx-2 sm:h-12 sm:w-20 md:h-27 md:w-53 md:border-18;
 }
+
+@utility section-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+}
