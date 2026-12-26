@@ -35,13 +35,19 @@ const { markers } = Astro.props;
                 class="size-full object-cover"
             />
 
-            {markers.map((marker) => (
+            {markers.map((marker, markerIndex) => (
                 <div
+                    data-reveal="zoom"
+                    style={`--reveal-delay: ${220 + markerIndex * 140}ms`}
                     class:list={[
-                        "bg-surface-muted absolute size-17.5 rounded-full p-1.5",
+                        "bg-surface-muted group absolute size-17.5 rounded-full p-1.5 transition-transform duration-300 hover:scale-110",
                         marker.positionClass,
                     ]}
                 >
+                    <span
+                        aria-hidden="true"
+                        class="motion-radar-ring pointer-events-none absolute inset-0 rounded-full border-2 border-cyan-300/60"
+                    ></span>
                     <img
                         src={marker.imageUrl}
                         alt={marker.alt}
@@ -49,7 +55,7 @@ const { markers } = Astro.props;
                         height="58"
                         loading="lazy"
                         decoding="async"
-                        class="size-full rounded-full object-cover"
+                        class="relative z-10 size-full rounded-full object-cover"
                     />
                 </div>
             ))}

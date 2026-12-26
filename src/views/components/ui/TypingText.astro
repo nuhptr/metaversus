@@ -1,6 +1,6 @@
 ---
 /**
- * Section eyebrow text primitive with subtle reveal motion.
+ * Section eyebrow text primitive with per-character staggered typing reveal motion.
  */
 
 /** Props accepted by {@link TypingText}. */
@@ -10,11 +10,21 @@ export interface Props {
 }
 
 const { title, textStyles = "" } = Astro.props;
+const characters = Array.from(title);
 ---
 
 <p
-    data-reveal="up"
+    data-reveal="typing"
+    aria-label={title}
     class:list={["text-secondary-white text-sm font-normal", textStyles]}
 >
-    {title}
+    {characters.map((character, characterIndex) => (
+        <span
+            aria-hidden="true"
+            data-typing-char
+            style={`--char-delay: ${characterIndex * 28}ms`}
+        >
+            {character === " " ? "\u00A0" : character}
+        </span>
+    ))}
 </p>
