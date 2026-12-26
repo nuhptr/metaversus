@@ -31,6 +31,7 @@ const { markers } = Astro.props;
                 src="/map.png"
                 alt="Global Metaversus player presence map"
                 loading="lazy"
+                decoding="async"
                 class="size-full object-cover"
             />
 
@@ -42,11 +43,12 @@ const { markers } = Astro.props;
                     ]}
                 >
                     <img
-                        src={marker.imgUrl}
+                        src={marker.imageUrl}
                         alt={marker.alt}
                         width="58"
                         height="58"
                         loading="lazy"
+                        decoding="async"
                         class="size-full rounded-full object-cover"
                     />
                 </div>

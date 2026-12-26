@@ -1,7 +1,7 @@
 ---
 /**
- * Thin MVVM composition root binding {@link LandingViewModel} to section Views.
- * Zero domain data or business logic is hardcoded here.
+ * Thin MVP composition root wiring {@link StaticMetaversusRepository}
+ * through {@link LandingPresenter} into passive section Views.
  */
 import Footer from "@views/components/Footer.astro";
 import Navbar from "@views/components/Navbar.astro";
@@ -16,43 +16,47 @@ import InsightSection from "@views/sections/InsightSection.astro";
 import WhatsNewSection from "@views/sections/WhatsNewSection.astro";
 import WorldsSection from "@views/sections/WorldsSection.astro";
 
-import { metaversusData } from "@models/index";
-import { createLandingViewModel } from "@viewmodels/index";
+import { StaticMetaversusRepository } from "@data/index";
+import { createLandingPresenter } from "@presenters/index";
 
-const vm = createLandingViewModel(metaversusData);
+const repository = new StaticMetaversusRepository();
+const presenter = createLandingPresenter(repository);
 ---
 
-<BaseLayout title={vm.site.title} description={vm.site.description}>
+<BaseLayout
+    title={presenter.site.title}
+    description={presenter.site.description}
+>
     <div class="bg-primary-black overflow-hidden">
-        <Navbar brand={vm.site.brand} />
+        <Navbar brand={presenter.site.brand} />
 
         <main>
             <HeroSection />
 
             <div class="relative">
-                <AboutSection segments={vm.aboutSegments} />
+                <AboutSection segments={presenter.aboutSegments} />
                 <GlowOrb variant="gradient-03" class="z-0" />
                 <ExploreSection
-                    worlds={vm.exploreWorlds}
-                    defaultActiveId={vm.defaultWorldId}
+                    worlds={presenter.exploreWorlds}
+                    defaultActiveId={presenter.defaultWorldId}
                 />
             </div>
 
             <div class="relative">
-                <GetStartedSection steps={vm.startingSteps} />
+                <GetStartedSection steps={presenter.startingSteps} />
                 <GlowOrb variant="gradient-04" class="z-0" />
-                <WhatsNewSection features={vm.newFeatures} />
+                <WhatsNewSection features={presenter.newFeatures} />
             </div>
 
-            <WorldsSection markers={vm.worldMarkers} />
+            <WorldsSection markers={presenter.worldMarkers} />
 
             <div class="relative">
-                <InsightSection insights={vm.insights} />
+                <InsightSection insights={presenter.insights} />
                 <GlowOrb variant="gradient-05" class="z-0" />
-                <FeedbackSection feedback={vm.feedback} />
+                <FeedbackSection feedback={presenter.feedback} />
             </div>
         </main>
 
-        <Footer footer={vm.footer} socials={vm.socials} />
+        <Footer footer={presenter.footer} socials={presenter.socials} />
     </div>
 </BaseLayout>

@@ -14,7 +14,11 @@ export interface Props {
 const { footer, socials } = Astro.props;
 ---
 
-<footer id="footer" class="paddings relative py-8" data-reveal="up">
+<footer
+    id="footer"
+    class="paddings section-defer relative py-8"
+    data-reveal="up"
+>
     <GlowOrb variant="footer-gradient" />
 
     <div class="inner-width relative z-10 mx-auto flex flex-col gap-8">
@@ -27,15 +31,16 @@ const { footer, socials } = Astro.props;
                 class="bg-cta-blue flex h-fit items-center gap-3 rounded-4xl px-6 py-4 transition-opacity hover:opacity-90"
             >
                 <img
-                    src={footer.ctaIconUrl}
+                    src={footer.callToActionIconUrl}
                     alt=""
                     width="24"
                     height="24"
                     loading="lazy"
+                    decoding="async"
                     class="size-6 object-contain"
                 />
                 <span class="text-base font-normal text-white uppercase">
-                    {footer.ctaLabel}
+                    {footer.callToActionLabel}
                 </span>
             </a>
         </div>
@@ -60,6 +65,7 @@ const { footer, socials } = Astro.props;
                                 width="24"
                                 height="24"
                                 loading="lazy"
+                                decoding="async"
                                 class="size-6 object-contain"
                             />
                         </a>

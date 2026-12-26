@@ -1,17 +1,19 @@
 /**
- * Barrel exports for the Models layer.
+ * Barrel exports for the Models layer (pure interfaces and repository ports).
  */
-export { metaversusData } from "./metaversus.data";
 export type {
     CopySegment,
     ExploreWorld,
     FeatureItem,
     FeedbackContent,
     FooterContent,
-    IMetaversusModel,
     InsightItem,
     SiteMetadata,
     SocialLink,
     StartingStep,
     WorldPersonMarker,
 } from "./metaversus.model";
+export type {
+    IMetaversusRepository,
+    MetaversusContent,
+} from "./metaversus.repository";
